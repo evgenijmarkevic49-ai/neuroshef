@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>НейроШеф — Твой ИИ Диетолог</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon"><img src="img/logo.png"></span>
+                <div class="logo-text">
+                    <h1>Нейро<span>Шеф</span></h1>
+                    <p>Smart AI Nutrition</p>
+                </div>
+            </div>
+
+            <button id="theme-toggle" class="theme-btn" title="Сменить тему">
+                <span class="icon-sun"><img src="img/moon.png"></span>
+                <span class="icon-moon hidden"><img src="img/sun.png"></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="app-container">
+
+        <section class="profile-card" id="profile-card">
+            <div class="profile-header">
+    <div class="header-title">
+        <img src="img/heart.png" alt="Здоровье" class="header-icon">
+        <h3>Профиль здоровья</h3>
+    </div>
+    <div class="header-actions">
+<button class="edit-btn" id="profile-edit-btn" title="Изменить">
+            <img src="img/settings.png" alt="Настройки">
+        </button>
+        <button class="collapse-btn" id="profile-collapse-btn" title="Свернуть">&gt;</button>
+    </div>
+</div>
+
+            <div class="profile-content" id="profile-content">
+                <div id="profile-view">
+                    <div class="profile-grid">
+                        <div class="grid-item"><label>Пол</label><span id="view-gender">♂️</span></div>
+                        <div class="grid-item"><label>Возраст</label><span id="view-age">25</span></div>
+                        <div class="grid-item"><label>Рост</label><span id="view-height">175</span> см</div>
+                        <div class="grid-item"><label>Вес</label><span id="view-weight">70</span> кг</div>
+                        <div class="grid-item wide"><label>Аллергии</label><span id="view-allergies">Нет</span></div>
+                        <div class="grid-item wide"><label>Цель</label><span id="view-goal">Быть в форме</span></div>
+                        <div class="grid-item wide"><label>Активность</label><span id="view-activity">Лёгкая
+                                активность</span></div>
+
+                        <div class="grid-item wide">
+                            <label>Индекс Массы Тела</label>
+                            <div class="bmi-value-row">
+                                <span id="view-bmi" class="bmi-number">—</span>
+                                <span id="bmi-status" class="bmi-status-text"></span>
+                            </div>
+                            <div class="bmi-scale-container">
+                                <div class="bmi-scale">
+                                    <div class="bmi-zone severe-underweight" style="width: 3%;"></div>
+                                    <div class="bmi-zone underweight" style="width: 9.79%;"></div>
+                                    <div class="bmi-zone normal" style="width: 25.46%;"></div>
+                                    <div class="bmi-zone overweight" style="width: 19.58%;"></div>
+                                    <div class="bmi-zone obese1" style="width: 19.58%;"></div>
+                                    <div class="bmi-zone obese2" style="width: 19.58%;"></div>
+                                    <div class="bmi-zone obese3" style="width: 3%;"></div>
+                                </div>
+                                <div class="bmi-marker" id="bmi-marker">▼</div>
+                                <div class="bmi-labels-wrapper">
+                                    <span class="bmi-label" style="left: 3%;">16</span>
+                                    <span class="bmi-label" style="left: 12.79%;">18.5</span>
+                                    <span class="bmi-label" style="left: 38.25%;">25</span>
+                                    <span class="bmi-label" style="left: 57.83%;">30</span>
+                                    <span class="bmi-label" style="left: 77.41%;">35</span>
+                                    <span class="bmi-label" style="left: 96.99%;">40</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid-item wide calorie-container">
+                            <label>КБЖУ на день</label>
+                            <div style="display: flex; justify-content: space-around; text-align: center;">
+                                <div><span id="view-calories">—</span><br><span
+                                        style="font-size:0.65rem; color:var(--muted);">ккал</span></div>
+                                <div><span id="view-protein">—</span><br><span
+                                        style="font-size:0.65rem; color:var(--muted);">Белки</span></div>
+                                <div><span id="view-fat">—</span><br><span
+                                        style="font-size:0.65rem; color:var(--muted);">Жиры</span></div>
+                                <div><span id="view-carbs">—</span><br><span
+                                        style="font-size:0.65rem; color:var(--muted);">Углеводы</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="profile-edit" class="hidden">
+                    <div class="profile-grid edit-grid">
+                        <div class="grid-item">
+                            <label>Пол</label>
+                            <div class="gender-switch">
+                                <button type="button" class="gender-btn" data-gender="♂️">♂️</button>
+                                <button type="button" class="gender-btn" data-gender="♀️">♀️</button>
+                            </div>
+                        </div>
+                        <div class="grid-item"><label>Возраст</label><input type="number" id="edit-age" min="1" max="200"></div>
+<div class="grid-item"><label>Рост</label><input type="number" id="edit-height" min="50" max="300"></div>
+<div class="grid-item"><label>Вес</label><input type="number" id="edit-weight" min="20" max="500"></div>
+                        
+                            <div class="grid-item wide"><label>Аллергии</label><input type="text" id="edit-allergies" maxlength = "500">
+                            </div>
+<div class="grid-item wide">
+                            <label>Цель</label>
+                            <div class="goal-switch">
+                                <button type="button" class="goal-btn" data-goal="lose">Похудеть</button>
+                                <button type="button" class="goal-btn" data-goal="maintain">Быть в форме</button>
+                                <button type="button" class="goal-btn" data-goal="gain">Набрать мышечную массу</button>
+                            </div>
+                        </div>
+                        <div class="grid-item wide">
+                            <label>Активность</label>
+                            <div class="activity-switch">
+                                <div class="activity-option" data-activity="sedentary">
+                                    <button type="button" class="activity-btn">Сидячий образ жизни</button>
+                                    <p class="activity-desc">Большая часть времени проводится сидя, будь то работа за
+                                        компьютером, чтение книг или просмотр телевизора. Ты двигаешься весьма редко.
+                                    </p>
+                                </div>
+                                <div class="activity-option" data-activity="light">
+                                    <button type="button" class="activity-btn">Легкая активность</button>
+                                    <p class="activity-desc">Иногда ты встаешь и двигаешься, но в остальном большую
+                                        часть дня проводишь сидя. Обычно ты ходишь на короткие расстояния или выполняешь
+                                        легкую работу по дому.</p>
+                                </div>
+                                <div class="activity-option" data-activity="moderate">
+                                    <button type="button" class="activity-btn">Умеренная активность</button>
+                                    <p class="activity-desc">Часто занимаешься деятельностью, которая заставляет
+                                        двигаться, например, ходьбой, работой в саду, более сложной работой по дому или
+                                        легкими видами спорта.</p>
+                                </div>
+                                <div class="activity-option" data-activity="high">
+                                    <button type="button" class="activity-btn">Высокая активность</button>
+                                    <p class="activity-desc">Ты занимаешься регулярно и интенсивно. Будь то бег, езда на
+                                        велосипеде, фитнес или командные виды спорта, ты проводишь много времени в
+                                        движении.</p>
+                                </div>
+                                <div class="activity-option" data-activity="extreme">
+                                    <button type="button" class="activity-btn">Экстремальная активность</button>
+                                    <p class="activity-desc">Твой распорядок дня включает в себя экстремальные и
+                                        выносливые физические нагрузки. Марафоны, интенсивные интервальные тренировки
+                                        или такие виды спорта, как гребля и триатлон, являются для тебя нормой.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="edit-actions">
+                        <button class="save-btn" id="profile-save-btn">Сохранить</button>
+                        <button class="cancel-btn" id="profile-cancel-btn">Отмена</button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="profile-card">
+            <div class="profile-header" id="history-header">
+    <div class="header-title">
+        <img src="img/recipes.png" alt="Рецепты" class="header-icon">
+        <h3>История запросов</h3>
+    </div>
+    <button class="collapse-btn" id="history-collapse-btn" title="Развернуть">&gt;</button>
+</div>
+            <div id="history-content" class="profile-content collapsed">
+                <div id="history-list" class="history-grid" style="padding: 10px 0;">
+                    <p class="history-empty">История пока пуста...</p>
+                </div>
+                <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
+                    <button class="clear-btn" id="clear-history-btn" title="Очистить историю" style="display: none;">✕
+                        Удалить всё</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="input-card">
+            <div class="upload-zone" id="drop-zone">
+                <input type="file" id="file-input" multiple accept="image/*">
+                <div class="upload-content">
+    <img src="img/camera.png" alt="Фото" class="upload-icon-img">
+    <h3>Загрузите фото продуктов или блюда</h3>
+    <p>Можно выбрать несколько сразу</p>
+</div>
+                <div id="preview-container" class="preview-grid"></div>
+            </div>
+
+            <textarea id="text-input" placeholder="Введите продукты, которых нет на фото (специи, крупы)..."
+                maxlength="500"></textarea>
+
+            <div class="ai-instruction">
+                <label>Комментарий для ИИ:</label>
+                <textarea id="ai-comment-user" maxlength="500"
+                    placeholder="Например: хочу поострее, убери лук, приготовь лёгкий завтрак..."></textarea>
+            </div>
+
+            <div class="input-footer">
+                <div class="shop-status">
+                    <span>Разрешить покупки</span>
+                    <label class="switch">
+                        <input type="checkbox" id="shop-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <button id="clear-btn" class="clear-btn">✕ Очистить всё</button>
+            </div>
+        </section>
+
+        <div class="action-grid">
+            <button class="action-card chef" onclick="processAction('recipe')">
+                <span class="action-emoji"><img src="img/recipe.png"></span>
+                <div class="action-info">
+                    <h3>Шеф-Повар</h3>
+                    <p>Один идеальный рецепт из продуктов</p>
+                </div>
+            </button>
+
+            <button class="action-card diet" onclick="processAction('plan')">
+                <span class="action-emoji"><img src="img/plan.png"></span>
+                <div class="action-info">
+                    <h3>Диетолог</h3>
+                    <p>План на день</p>
+                </div>
+            </button>
+
+            <button class="action-card scanner" onclick="processAction('scan')">
+                <span class="action-emoji"><img src="img/scan.png"></span>
+                <div class="action-info">
+                    <h3>Сканер Тарелки</h3>
+                    <p>Узнать калории и БЖУ в готовом блюде</p>
+                </div>
+            </button>
+        </div>
+
+        <div id="loader" class="hidden">
+    <div class="loader-card">
+        <p>Нейросеть анализирует ваши данные...</p>
+        <div class="food-loader">
+            <div class="food-circle">
+                <div class="food-item food-1"><img src="img/food1.png" alt="Морковь"></div>
+                <div class="food-item food-2"><img src="img/food2.png" alt="Помидор"></div>
+                <div class="food-item food-3"><img src="img/food3.png" alt="Яйцо"></div>
+                <div class="food-item food-4"><img src="img/food4.png" alt="Авокадо"></div>
+                <div class="food-item food-5"><img src="img/food5.png" alt="Лук"></div>
+                <div class="food-item food-6"><img src="img/food6.png" alt="Брокколи"></div>
+                <div class="food-item food-7"><img src="img/food7.png" alt="Сыр"></div>
+                <div class="food-item food-8"><img src="img/food8.png" alt="Стейк"></div>
+            </div>
+            <div class="loader-dots">
+            
+</div>
+</div>
+    </div>
+</div>
+        </div>
+        <section id="result-area" class="hidden result-card"></section>
+    </main>
+
+    <footer></footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
